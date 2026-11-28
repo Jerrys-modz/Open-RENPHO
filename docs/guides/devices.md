@@ -59,6 +59,11 @@ Open the profile screen and tap **Goals**.
 - **Blood-pressure target.** Turn it on and set the systolic and diastolic numbers readings should be below (130 and 80 by default, the usual adult target; ask your doctor what is right for you). The Blood pressure screen then shows how many of the readings in the 30 days up to your newest one were below both numbers. Targets are entered in mmHg.
 
 Goals stay on your phone and are never synced.
+## Reminders
+
+Open the profile screen and tap **Reminders**. You can turn on a daily **weigh-in** reminder and a daily **blood-pressure** reminder, each at a time you choose. The first time you switch one on, iOS asks whether Keel may send notifications; if you decline, Keel offers to open Settings so you can allow them.
+
+A reminder is a notification created on your phone that repeats every day. Nothing is sent anywhere, and the text is generic ("Time to weigh in"), so it never shows a reading on the lock screen. Tapping it opens the weigh-in or blood-pressure screen. Reminders fire whether or not you have already measured that day.
 
 ## Units
 
