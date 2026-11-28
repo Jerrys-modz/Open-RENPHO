@@ -1,12 +1,31 @@
+import * as Notifications from 'expo-notifications';
 import { router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SymbolView } from 'expo-symbols';
+import { useEffect } from 'react';
 import { Pressable, useColorScheme, View } from 'react-native';
+import { isReminderRoute } from '@/domain/reminders';
+import { configureReminderHandler } from '@/notifications/reminders';
 import { navigationTheme, palette } from '@/ui/theme';
+import { useWidgetSync } from '@/widget/useWidgetSync';
 
 export default function RootLayout() {
   const scheme = useColorScheme();
   const colors = palette(scheme);
+  useWidgetSync();
+
+  // A reminder shows as a banner even while the app is open, and tapping it opens the screen it is for.
+  useEffect(() => {
+    void configureReminderHandler();
+  }, []);
+  const tapped = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!tapped || tapped.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
+    const route = tapped.notification.request.content.data?.route;
+    if (isReminderRoute(route)) router.push(route);
+    void Notifications.clearLastNotificationResponseAsync();
+  }, [tapped]);
+
   return (
     <ThemeProvider value={navigationTheme(scheme)}>
       <Stack screenOptions={{ headerShadowVisible: false }}>
@@ -30,6 +49,7 @@ export default function RootLayout() {
         <Stack.Screen name="bp" options={{ title: 'Blood pressure' }} />
         <Stack.Screen name="tape" options={{ title: 'Tape measure' }} />
         <Stack.Screen name="profile" options={{ title: 'Profile' }} />
+        <Stack.Screen name="reminders" options={{ title: 'Reminders' }} />
         <Stack.Screen name="people" options={{ title: 'People' }} />
         <Stack.Screen name="goals" options={{ title: 'Goals' }} />
         <Stack.Screen name="history" options={{ title: 'History' }} />

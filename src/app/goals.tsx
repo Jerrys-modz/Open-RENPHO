@@ -57,7 +57,11 @@ function GoalsForm() {
   const latest = latestKg === null ? null : formatForDisplay({ unit: 'kg', digits: 1 }, latestKg, units);
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <ScrollView
+      contentContainerStyle={styles.container}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+    >
       <PersonNote prefix="Goals for" />
       <ThemedText subtle style={styles.intro}>
         Goals stay on your phone and are never synced. Leave a goal empty to have none.

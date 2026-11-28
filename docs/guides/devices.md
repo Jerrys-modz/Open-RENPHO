@@ -70,6 +70,18 @@ Open the profile screen and tap **Goals**.
 
 Goals stay on your phone and are never synced.
 
+## Reminders
+
+Open the profile screen and tap **Reminders**. You can turn on a daily **weigh-in** reminder and a daily **blood-pressure** reminder, each at a time you choose. The first time you switch one on, iOS asks whether Keel may send notifications; if you decline, Keel offers to open Settings so you can allow them.
+
+A reminder is a notification created on your phone that repeats every day. Nothing is sent anywhere, and the text is generic ("Time to weigh in"), so it never shows a reading on the lock screen. Tapping it opens the weigh-in or blood-pressure screen. Reminders fire whether or not you have already measured that day.
+
+## Home screen widget
+
+Press and hold the Home Screen, tap **+**, search for **Keel** and add the small or medium widget. It shows your latest weight and latest blood pressure (with its category), in your display units, and refreshes whenever Keel saves a reading.
+
+Anything on the Home Screen can be seen by people who can see your phone, so add it only where you are happy for your numbers to show. The widget gets its numbers from the app through storage shared on the phone; nothing is sent anywhere.
+
 ## Units
 
 On the profile screen you can choose lb/in or kg/cm, and mmHg or kPa for blood pressure. This changes the display only. Everything is stored in kg, cm and mmHg, and syncs and CSV exports use those units.

@@ -37,7 +37,7 @@ export default function PeopleScreen() {
     );
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} contentInsetAdjustmentBehavior="automatic">
       <ThemedText subtle style={styles.intro}>
         Everyone who uses this phone gets their own readings, profile, goals and Beurer scale slot. Switch to a person before weighing
         in, measuring or syncing the cuff: new readings go to whoever is active.

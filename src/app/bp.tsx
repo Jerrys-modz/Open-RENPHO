@@ -94,7 +94,7 @@ export default function BloodPressureScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <PersonNote prefix="Saving to" />
       <Card style={styles.hero}>
         <ThemedText subtle>{status}</ThemedText>

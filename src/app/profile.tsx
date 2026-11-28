@@ -63,7 +63,7 @@ function ProfileForm() {
   const input = [styles.input, { color: c.text, borderColor: c.border, backgroundColor: c.background }];
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <PersonNote prefix="Profile for" />
       <ThemedText subtle style={styles.intro}>
         Your scale reports your weight. Body fat and everything derived from it (BMI, water, muscle, bone, BMR) is
@@ -170,6 +170,7 @@ function ProfileForm() {
 
       <Button title="Save profile" onPress={save} style={styles.button} />
       <Button title="Goals" variant="secondary" onPress={() => router.push('/goals')} style={styles.button} />
+      <Button title="Reminders" variant="secondary" onPress={() => router.push('/reminders')} style={styles.button} />
       <Button title="People" variant="secondary" onPress={() => router.push('/people')} style={styles.button} />
       <SectionTitle>Beurer scale user</SectionTitle>
       {pairing && (

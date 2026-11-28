@@ -94,7 +94,7 @@ export default function SyncScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       {people.people.length > 1 && (
         <ThemedText subtle style={styles.text}>
           Only {people.people[0].name}&apos;s readings are sent. Apple Health and SparkyFitness accounts belong to one person.
