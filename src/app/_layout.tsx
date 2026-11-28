@@ -48,6 +48,7 @@ export default function RootLayout() {
         <Stack.Screen name="tape" options={{ title: 'Tape measure' }} />
         <Stack.Screen name="profile" options={{ title: 'Profile' }} />
         <Stack.Screen name="reminders" options={{ title: 'Reminders' }} />
+        <Stack.Screen name="goals" options={{ title: 'Goals' }} />
         <Stack.Screen name="history" options={{ title: 'History' }} />
         <Stack.Screen name="sync" options={{ title: 'Sync' }} />
         <Stack.Screen name="capture" options={{ title: 'Scale capture' }} />

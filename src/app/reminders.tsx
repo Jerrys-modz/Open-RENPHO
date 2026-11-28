@@ -41,7 +41,7 @@ export default function RemindersScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} contentInsetAdjustmentBehavior="automatic">
       <ThemedText subtle style={styles.intro}>
         A reminder repeats every day at the time you choose. It is a notification made on your phone: nothing is sent anywhere, and it
         never shows your readings.
