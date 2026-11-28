@@ -51,6 +51,12 @@
             }
           ]
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
       ]
     ],
     "scheme": "keel",

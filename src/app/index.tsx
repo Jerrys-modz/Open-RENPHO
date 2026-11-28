@@ -9,6 +9,8 @@ import { useProfile } from '@/storage/useProfile';
 import { usePressureUnit, useUnits } from '@/storage/useSettings';
 import { bpReadings } from '@/domain/bloodPressure';
 import { BloodPressureSummary } from '@/ui/BloodPressureSummary';
+import { GoalCard } from '@/ui/GoalCard';
+import { useGoals } from '@/storage/useGoals';
 import { Button, Card, MetricIcon, MetricRow, SectionTitle } from '@/ui/components';
 import { METRICS, SCALE_METRICS, TAPE_METRICS, metricById, type MetricDef } from '@/ui/metrics';
 import { useColors } from '@/ui/theme';
@@ -29,11 +31,12 @@ export default function Overview() {
   const profile = useProfile();
   const units = useUnits();
   const pressure = usePressureUnit();
+  const goals = useGoals();
   const [selected, setSelected] = useState('weight');
   const [showAll, setShowAll] = useState(false);
   const c = useColors();
 
-  if (demo === 'scale' || demo === 'tape' || demo === 'profile' || demo === 'capture') return <Redirect href={`/${demo}`} />;
+  if (demo !== null && demo !== 'home') return <Redirect href={`/${demo}`} />;
 
   // Collapsed: a handful of favourites (plus whatever is selected) so the row fits without scrolling.
   const chipList = showAll
@@ -59,7 +62,7 @@ export default function Overview() {
   });
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <View style={styles.actions}>
         <Button title="Weigh in" onPress={() => router.push('/scale')} />
         <Button title="Measure" variant="secondary" onPress={() => router.push('/tape')} />
@@ -125,6 +128,8 @@ export default function Overview() {
           </ThemedText>
         )}
       </Card>
+
+      {goals.weight && weight && <GoalCard goal={goals.weight} currentKg={weight.point.v} units={units} />}
 
       <BloodPressureSummary readings={bp} units={units} pressure={pressure} linked />
 
