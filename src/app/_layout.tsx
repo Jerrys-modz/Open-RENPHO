@@ -7,10 +7,12 @@ import { Pressable, useColorScheme, View } from 'react-native';
 import { isReminderRoute } from '@/domain/reminders';
 import { configureReminderHandler } from '@/notifications/reminders';
 import { navigationTheme, palette } from '@/ui/theme';
+import { useWidgetSync } from '@/widget/useWidgetSync';
 
 export default function RootLayout() {
   const scheme = useColorScheme();
   const colors = palette(scheme);
+  useWidgetSync();
 
   // A reminder shows as a banner even while the app is open, and tapping it opens the screen it is for.
   useEffect(() => {

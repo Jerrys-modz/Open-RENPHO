@@ -20,6 +20,10 @@ Deleting the app deletes this data (keychain entries may remain until iOS clears
 
 Keel uses Bluetooth to find and read your scale, tape measure and blood-pressure cuff. While scanning, the app can see advertisements from other nearby Bluetooth devices, but it only acts on the supported devices. It does not store or send anything about the others. Bluetooth is never used to contact the device makers.
 
+## Widget
+
+The home-screen widget shows your latest weight and blood pressure. The app hands those numbers to the widget through storage shared on your phone (an App Group). Nothing is sent anywhere. Anyone who can see your Home Screen can see what the widget shows.
+
 ## Notifications
 
 If you turn on reminders, Keel asks iOS for permission to show notifications. They are created on your phone and repeat at the time you chose; Keel uses no push server and sends nothing for them. A reminder's text is generic and never contains your readings.
